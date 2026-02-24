@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- DaisyUi and Tailwind CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- css -->
+    <link rel="stylesheet" href="style.css" />
+
+    <title>Job Application Tracker</title>
+  </head>
+  <body class="min-h-screen max-w-[1110px] bg-[#F8FAFC] mx-auto">
+    <h1 class="font-bold text-[32px] pt-[60px]">Job Application Tracker</h1>
+    <!-- Available Jobs section-->
+    <section class="w-full mx-auto flex justify-between gap-5 space-y-5" id="">
+      <div
+        class="card_one w-[360px] bg-white p-[20px] my-5 rounded-2xl border border-slate-50 shadow-sm"
+      >
+        <p id="total_jobs" class="total_jobs font-normal text-black">Total</p>
+        <h2 id="jobNumber" class="job_number font-bold">8</h2>
+      </div>
+      <div
+        class="card_one w-[360px] bg-white p-[20px] my-5 rounded-2xl border border-slate-50 shadow-sm"
+      >
+        <p class="font-normal text-black">Interview</p>
+        <h2 id="jobInterview" class="font-bold">0</h2>
+      </div>
+      <div
+        class="card_one w-[360px] bg-white p-[20px] my-5 rounded-2xl border border-slate-50 shadow-sm"
+      >
+        <p class="font-normal text-black">Rejected</p>
+        <h2 id="jobRejected" class="font-bold">0</h2>
+      </div>
+    </section>
+    <!-- Divider -->
+    <div class="my-10 h-px w-full bg-slate-200"></div>
+    <!-- Available Jobs Section -->
+    <section>
+      <h2 class="font-bold text-[22px]">Available Jobs</h2>
+      <div id="jobsContainer" class="space-y-5"></div>
+      <div class="flex gap-3 py-6">
+        <button class="btn btn-primary w-[100px]" data-tab="all">All</button>
+        <button class="btn btn-primary w-[100px]" data-tab="interview">
+          Interview
+        </button>
+        <button class="btn btn-primary w-[100px]" data-tab="rejected">
+          Rejected
+        </button>
+      </div>
+    </section>
+
+    <!-- All 8 job is here -->
+    <section class="space-y-5">
+      <!-- TechNova Ltd-->
+      <div
+        id="job_card_one"
+        class="w-full bg-white p-6 space-y-3 relative rounded-md border border-slate-200"
+      >
+        <h3 class="font-bold text-[20px]">TechNova Ltd</h3>
+        <p class="font-normal text-[18px] text-black/90">
+          Frontend Developer (React)
+        </p>
+        <p class="font-normal text-[16px] text-black/90">
+          Remote • Full-time • $110,000 - $135,000
+        </p>
+
+        <p class="font-normal text-[16px] text-black/90">
+          Build responsive UI with React + Tailwind. Work with API integration
+          and reusable components.
+        </p>
+        <h5 class="font-bold text-[16px]">
+          Status: <button id="status_one" class="btn ml-2">Applied</button>
+        </h5>
+
+        <div class="interview_button flex gap-5">
+          <button
+            id="interview_one"
+            class="btn btn-outline btn-accent font-bold"
+          >
+            Interview
+          </button>
+          <button
+            id="rejected_one"
+            class="btn btn-outline btn-secondary font-bold"
+          >
+            Rejected
+          </button>
+        </div>
+        <button
+          id="deleted_one"
+          class="btn btn-ghost btn-circle btn-sm border border-slate-200 absolute top-5 right-5"
+        >
+          🗑️
+        </button>
+      </div>
+      <!-- CloudZen Solutions-->
+      <div
+        id="job_card_two"
+        class="w-full bg-white p-6 space-y-3 relative rounded-md border border-slate-200"
+      >
+        <h3 class="font-bold text-[20px]">CloudZen Solutions</h3>
+        <p class="font-normal text-[18px] text-black/90">
+          Backend Developer (Node.js)
+        </p>
+        <p class="font-normal text-[16px] text-black/90">
+          Remote • Full-time • $80,000 - $115,000
+        </p>
+
+        <p class="font-normal text-[16px] text-black/90">
+          Develop REST APIs using Node.js and Express. Work with MongoDB,
+          authentication systems, and cloud deployment.
+        </p>
+        <h5 class="font-bold text-[16px]">
+          Status: <button id="status_two" class="btn ml-2">Applied</button>
+        </h5>
+
+        <div class="interview_button flex gap-5">
+          <button
+            id="interview_two"
+            class="btn btn-outline btn-accent font-bold"
+          >
+            Interview
+          </button>
+          <button
+            id="rejected_two"
+            class="btn btn-outline btn-secondary font-bold"
+          >
+            Rejected
+          </button>
+        </div>
+        <button
+          id="deleted_two"
+          class="btn btn-ghost btn-circle btn-sm border border-slate-200 absolute top-5 right-5"
+        >
+          🗑️
+        </button>
+      </div>
+      <!-- PixelCraft Studio -->
+      <div
+        id="job_card_three"
+        class="w-full bg-white p-6 space-y-3 relative rounded-md border border-slate-200"
+      >
+        <h3 class="font-bold text-[20px]">PixelCraft Studio</h3>
+        <p class="font-normal text-[18px] text-black/90">UI/UX Designer</p>
+        <p class="font-normal text-[16px] text-black/90">
+          Remote • Full-time • $70,000 - $91,000
+        </p>
+
+        <p class="font-normal text-[16px] text-black/90">
+          Design modern web and mobile interfaces using Figma. Create
+          wireframes, prototypes, and design systems.
+        </p>
+        <h5 class="font-bold text-[16px]">
+          Status: <button id="status_three" class="btn ml-2">Applied</button>
+        </h5>
+
+        <div class="interview_button flex gap-5">
+          <button
+            id="interview_three"
+            class="btn btn-outline btn-accent font-bold"
+          >
+            Interview
+          </button>
+          <button
+            id="rejected_three"
+            class="btn btn-outline btn-secondary font-bold"
+          >
+            Rejected
+          </button>
+        </div>
+        <button
+          id="deleted_three"
+          class="btn btn-ghost btn-circle btn-sm border border-slate-200 absolute top-5 right-5"
+        >
+          🗑️
+        </button>
+      </div>
+      <!-- DataPulse Inc. -->
+      <div
+        id="job_card_four"
+        class="w-full bg-white p-6 space-y-3 relative rounded-md border border-slate-200"
+      >
+        <h3 class="font-bold text-[20px]">DataPulse Inc.</h3>
+        <p class="font-normal text-[18px] text-black/90">Junior Data Analyst</p>
+        <p class="font-normal text-[16px] text-black/90">
+          Remote • Full-time • $50,000 - $60,000
+        </p>
+
+        <p class="font-normal text-[16px] text-black/90">
+          Analyze datasets using Excel and SQL. Prepare reports and dashboards
+          for business insights.
+        </p>
+        <h5 class="font-bold text-[16px]">
+          Status: <button id="status_four" class="btn ml-2">Applied</button>
+        </h5>
+
+        <div class="interview_button flex gap-5">
+          <button
+            id="interview_four"
+            class="btn btn-outline btn-accent font-bold"
+          >
+            Interview
+          </button>
+          <button
+            id="rejected_four"
+            class="btn btn-outline btn-secondary font-bold"
+          >
+            Rejected
+          </button>
+        </div>
+        <button
+          id="deleted_four"
+          class="btn btn-ghost btn-circle btn-sm border border-slate-200 absolute top-5 right-5"
+        >
+          🗑️
+        </button>
+      </div>
+      <!-- SecureNet Labs -->
+      <div
+        id="job_card_five"
+        class="w-full bg-white p-6 space-y-3 relative rounded-md border border-slate-200"
+      >
+        <h3 class="font-bold text-[20px]">SecureNet Labs</h3>
+        <p class="font-normal text-[18px] text-black/90">QA Engineer</p>
+        <p class="font-normal text-[16px] text-black/90">
+          Remote • Full-time • $60,000 - $90,000
+        </p>
+
+        <p class="font-normal text-[16px] text-black/90">
+          Perform manual testing, write test cases, report bugs, and collaborate
+          with developers to ensure quality.
+        </p>
+        <h5 class="font-bold text-[16px]">
+          Status: <button id="status_five" class="btn ml-2">Applied</button>
+        </h5>
+
+        <div class="interview_button flex gap-5">
+          <button
+            id="interview_five"
+            class="btn btn-outline btn-accent font-bold"
+          >
+            Interview
+          </button>
+          <button
+            id="rejected_five"
+            class="btn btn-outline btn-secondary font-bold"
+          >
+            Rejected
+          </button>
+        </div>
+        <button
+          id="deleted_five"
+          class="btn btn-ghost btn-circle btn-sm border border-slate-200 absolute top-5 right-5"
+        >
+          🗑️
+        </button>
+      </div>
+      <!-- BrightApps -->
+      <div
+        id="job_card_six"
+        class="w-full bg-white p-6 space-y-3 relative rounded-md border border-slate-200"
+      >
+        <h3 class="font-bold text-[20px]">BrightApps</h3>
+        <p class="font-normal text-[18px] text-black/90">Flutter Developer</p>
+        <p class="font-normal text-[16px] text-black/90">
+          Remote • Full-time • $85,000 - $120,000
+        </p>
+
+        <p class="font-normal text-[16px] text-black/90">
+          Develop cross-platform mobile applications using Flutter and integrate
+          REST APIs and Firebase.
+        </p>
+        <h5 class="font-bold text-[16px]">
+          Status: <button id="status_six" class="btn ml-2">Applied</button>
+        </h5>
+
+        <div class="interview_button flex gap-5">
+          <button
+            id="interview_six"
+            class="btn btn-outline btn-accent font-bold"
+          >
+            Interview
+          </button>
+          <button
+            id="rejected_six"
+            class="btn btn-outline btn-secondary font-bold"
+          >
+            Rejected
+          </button>
+        </div>
+        <button
+          id="deleted_six"
+          class="btn btn-ghost btn-circle btn-sm border border-slate-200 absolute top-5 right-5"
+        >
+          🗑️
+        </button>
+      </div>
+      <!-- NextGen Commerce -->
+      <div
+        id="job_card_seven"
+        class="w-full bg-white p-6 space-y-3 relative rounded-md border border-slate-200"
+      >
+        <h3 class="font-bold text-[20px]">NextGen Commerce</h3>
+        <p class="font-normal text-[18px] text-black/90">WordPress Developer</p>
+        <p class="font-normal text-[16px] text-black/90">
+          Remote • Full-time • $55,000 - $100,000
+        </p>
+
+        <p class="font-normal text-[16px] text-black/90">
+          Build and customize WordPress themes and plugins. Optimize performance
+          and maintain websites.
+        </p>
+        <h5 class="font-bold text-[16px]">
+          Status: <button id="status_seven" class="btn ml-2">Applied</button>
+        </h5>
+
+        <div class="interview_button flex gap-5">
+          <button
+            id="interview_seven"
+            class="btn btn-outline btn-accent font-bold"
+          >
+            Interview
+          </button>
+          <button
+            id="rejected_seven"
+            class="btn btn-outline btn-secondary font-bold"
+          >
+            Rejected
+          </button>
+        </div>
+        <button
+          id="deleted_seven"
+          class="btn btn-ghost btn-circle btn-sm border border-slate-200 absolute top-5 right-5"
+        >
+          🗑️
+        </button>
+      </div>
+      <!-- AIWorks US -->
+      <div
+        id="job_card_eight"
+        class="w-full bg-white p-6 space-y-3 relative rounded-md border border-slate-200"
+      >
+        <h3 class="font-bold text-[20px]">AIWorks US</h3>
+        <p class="font-normal text-[18px] text-black/90">
+          Content Writer (Tech)
+        </p>
+        <p class="font-normal text-[16px] text-black/90">
+          Remote • Full-time • $55,000 - $90,000
+        </p>
+
+        <p class="font-normal text-[16px] text-black/90">
+          Write technical blog posts about web development and AI tools. Ensure
+          SEO optimization.
+        </p>
+        <h5 class="font-bold text-[16px]">
+          Status: <button id="status_eight" class="btn ml-2">Applied</button>
+        </h5>
+
+        <div class="interview_button flex gap-5">
+          <button
+            id="interview_eight"
+            class="btn btn-outline btn-accent font-bold"
+          >
+            Interview
+          </button>
+          <button
+            id="rejected_eight"
+            class="btn btn-outline btn-secondary font-bold"
+          >
+            Rejected
+          </button>
+        </div>
+        <button
+          id="deleted_eight"
+          class="btn btn-ghost btn-circle btn-sm border border-slate-200 absolute top-5 right-5"
+        >
+          🗑️
+        </button>
+      </div>
+    </section>
+    <!-- Available Statistic Page -->
+    <section id="emptySection" class="w-full mx-auto mt-10 hidden">
+      <div
+        class="flex flex-col mx-auto h-[280px] bg-white justify-center items-center rounded-2xl border border-slate-50 shadow-sm"
+      >
+        <img class="w-auto" src="imges/assignment 1.png" alt="" />
+        <h3>No jobs available</h3>
+        <p>Check back soon for new job opportunities</p>
+
+        <img src="" alt="" />
+      </div>
+    </section>
+    <script src="script.js/jobs.js"></script>
+  </body>
+</html>
